@@ -1,0 +1,38 @@
+# Publicar en itch.io
+#
+# Requisitos antes de correr este workflow (en GitHub: Settings > Secrets and variables > Actions):
+#   - Secret BUTLER_API_KEY: API key generada en itch.io (Settings > API keys).
+#   - Variable ITCH_USER: tu usuario de itch.io (el que aparece en la URL de tu perfil).
+#   - Variable ITCH_GAME: el identificador de la pagina del juego en itch.io (la parte final de la URL).
+#
+# El workflow se ejecuta al hacer push a main, o manualmente desde la pestana Actions (workflow_dispatch).
+
+name: Publicar en itch.io
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Butler
+        run: |
+          curl -L -o butler.zip https://broth.itch.ovh/butler/linux-amd64/LATEST/archive/default
+          unzip butler.zip
+          chmod +x butler
+          sudo mv butler /usr/local/bin/butler
+          butler -V
+
+      - name: Subir el juego a itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          ITCH_USER: ${{ vars.ITCH_USER }}
+          ITCH_GAME: ${{ vars.ITCH_GAME }}
+        run: butler push mi-primer-juego "$ITCH_USER/$ITCH_GAME:html5"
