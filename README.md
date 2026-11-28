@@ -4,7 +4,7 @@ Una pelotita de goma sin nombre ha perdido el camino de vuelta a casa y debe rod
 
 - Landing: https://2026b-sof-jueg-gr1.github.io/bravo-granda-dayanna-elizabeth-jueg-gr1/
 - Juego: https://2026b-sof-jueg-gr1.github.io/bravo-granda-dayanna-elizabeth-jueg-gr1/mi-primer-juego/
-- itch.io: pendiente
+- itch.io: https://dayita593.itch.io/a-travesia-de-la-pelotita-daya-bravo
 
 ## Estructura del repositorio
 
