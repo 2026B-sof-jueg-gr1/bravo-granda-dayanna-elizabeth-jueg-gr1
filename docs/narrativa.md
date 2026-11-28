@@ -73,3 +73,11 @@ La narrativa y la ingeniería de software comparten una misma idea: un sistema s
 - **Escalabilidad narrativa.** Así como el código crece por incorporación de módulos, la historia crece por incorporación de paisajes y personajes. La *Casa del Reencuentro* funciona como punto de integración: todos los caminos convergen en un mismo destino.
 
 En síntesis, la travesía de la pelotita es también una lección de arquitectura: cada paisaje, cada peso y cada atuendo son componentes independientes que, al unirse, forman un viaje completo.
+
+## Aprendizaje
+
+Cada paisaje enseña un lugar real a través de su mecánica, de modo que el jugador aprende mientras avanza. En los Andes Verdes, el viento del páramo desvía la trayectoria y la superficie resbala. Así se siente en el juego lo que describe el páramo, un ecosistema de alta montaña que capta agua de la neblina: el entorno condiciona cada movimiento. En la Costa de Manglar, los charcos frenan la pelotita, y ese freno recuerda al agua salobre donde crecen los manglares, bosques que dan refugio a peces y aves.
+
+En Río de Janeiro, la subida por plataformas escalonadas evoca el camino hacia la cima del cerro Corcovado, donde se alza el Cristo Redentor. En Guatapé, el embalse frena a la pelota y las plataformas de roca piden subir paso a paso, en referencia al Peñol y su larga escalera de cientos de escalones. Quien sube esos escalones en el juego entiende que el ascenso exige paciencia y planificación, igual que en el lugar real.
+
+Estas mecánicas conectan con la sección 3, *Resonancia Ludonarrativa*. Cada paisaje es un módulo cuya regla física expresa un rasgo del lugar, y el jugador experimenta esa regla antes de leerla. Al completar cada paisaje, una pregunta sobre el lugar refuerza lo vivido: el aprendizaje queda integrado en la travesía y no aparece como una lección aparte.
