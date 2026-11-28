@@ -161,6 +161,59 @@ const BIOMAS = [
     }
 ];
 
+// Datos educativos por bioma (mismo orden que BIOMAS).
+// correcta: indice de la opcion correcta. Las posiciones varian entre biomas.
+const DATOS_BIOMAS = [
+    {
+        dato: 'El Centro Histórico de Quito fue declarado Patrimonio Cultural de la Humanidad por la UNESCO en 1978.',
+        pregunta: '¿En qué año se declaró Patrimonio de la Humanidad el Centro Histórico de Quito?',
+        opciones: ['1492', '2007', '1978'],
+        correcta: 2
+    },
+    {
+        dato: 'El páramo es un ecosistema de alta montaña que capta agua de la neblina.',
+        pregunta: '¿Qué capta el páramo para tener agua?',
+        opciones: ['El polvo del desierto', 'La neblina', 'La lluvia ácida'],
+        correcta: 1
+    },
+    {
+        dato: 'Guayaquil es el puerto más grande de Ecuador y está junto al río Guayas.',
+        pregunta: '¿Junto a qué río está Guayaquil?',
+        opciones: ['Amazonas', 'Esmeraldas', 'Guayas'],
+        correcta: 2
+    },
+    {
+        dato: 'Los manglares son bosques que crecen en agua salobre y dan refugio a peces y aves.',
+        pregunta: '¿Dónde crecen los manglares?',
+        opciones: ['En agua salobre de la costa', 'En desiertos secos', 'En la alta montaña'],
+        correcta: 0
+    },
+    {
+        dato: 'El Cristo Redentor, en el cerro Corcovado, fue nombrado una de las Siete Maravillas del mundo moderno en 2007.',
+        pregunta: '¿En qué cerro está el Cristo Redentor?',
+        opciones: ['Pão de Açúcar', 'Corcovado', 'Ipanema'],
+        correcta: 1
+    },
+    {
+        dato: 'El Peñol es una gran roca cerca de Guatapé, con una escalera de cientos de escalones.',
+        pregunta: '¿Qué hay para subir en el Peñol?',
+        opciones: ['Un tren', 'Un teleférico', 'Una escalera'],
+        correcta: 2
+    },
+    {
+        dato: 'La Estatua de la Libertad fue un regalo de Francia y se inauguró en 1886.',
+        pregunta: '¿De qué país fue regalo la Estatua de la Libertad?',
+        opciones: ['Italia', 'Francia', 'Inglaterra'],
+        correcta: 1
+    },
+    {
+        dato: 'La tradición del árbol de Navidad decorado se extendió desde Alemania.',
+        pregunta: '¿De qué país se extendió la tradición del árbol de Navidad decorado?',
+        opciones: ['Alemania', 'Brasil', 'Ecuador'],
+        correcta: 0
+    }
+];
+
 // ============================================================
 // Utilidades de dibujo (procedural)
 // ============================================================
@@ -963,6 +1016,7 @@ class Juego extends Phaser.Scene {
             fontFamily: 'Arial', fontSize: '16px', color: '#ffffff', stroke: '#000000', strokeThickness: 3
         }).setScrollFactor(0).setDepth(10);
         this.actualizarMarcador();
+        this.mostrarDato();
     }
 
     aplicarFisicaAvatar() {
@@ -1184,6 +1238,11 @@ class Juego extends Phaser.Scene {
         const actual = this.registry.get('progreso') ?? 1;
         this.registry.set('progreso', Math.min(BIOMAS.length, Math.max(actual, this.idx + 2)));
 
+        // Pregunta educativa antes de pasar al siguiente paisaje
+        this.preguntarBioma(() => this.cerrarBioma());
+    }
+
+    cerrarBioma() {
         if (this.esFinal) {
             this.mostrarTexto('¡Llegaste a la Casa del Reencuentro!', `Tus amigos te estaban esperando · Puntuación: ${this.puntuacion()} · Enter: menú`);
             this.amigos.forEach((a, i) => this.tweens.add({
@@ -1203,6 +1262,73 @@ class Juego extends Phaser.Scene {
             backgroundColor: '#00000066', padding: { x: 10, y: 5 }
         }).setOrigin(0.5).setScrollFactor(0).setDepth(20);
         this.time.delayedCall(1500, () => t.destroy());
+    }
+
+    // Tarjeta "Dato del viaje" que se muestra al entrar al paisaje
+    mostrarDato() {
+        const dato = DATOS_BIOMAS[this.idx].dato;
+        const fondo = this.add.rectangle(400, 150, 760, 100, 0x1b3a4b, 0.92)
+            .setScrollFactor(0).setDepth(20).setStrokeStyle(3, 0xffca28);
+        const titulo = this.add.text(400, 124, 'Dato del viaje', {
+            fontFamily: 'Arial', fontSize: '18px', color: '#ffca28', fontStyle: 'bold'
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(21);
+        const texto = this.add.text(400, 158, dato, {
+            fontFamily: 'Arial', fontSize: '18px', color: '#FFF4E6', align: 'center', wordWrap: { width: 720 }
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(21);
+        this.time.delayedCall(4000, () => [fondo, titulo, texto].forEach(o => o.destroy()));
+    }
+
+    // Pregunta de cierre del paisaje: +200 si acierta, sin penalizacion si falla
+    preguntarBioma(alTerminar) {
+        const q = DATOS_BIOMAS[this.idx];
+        const objetos = [];
+        const teclas = [];
+        let respondida = false;
+
+        objetos.push(this.add.rectangle(400, 300, 640, 360, 0x1b3a4b, 0.95)
+            .setScrollFactor(0).setDepth(30).setStrokeStyle(4, 0xffca28));
+        objetos.push(this.add.text(400, 150, 'Pregunta del viaje', {
+            fontFamily: 'Arial', fontSize: '20px', color: '#ffca28', fontStyle: 'bold'
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(31));
+        objetos.push(this.add.text(400, 200, q.pregunta, {
+            fontFamily: 'Arial', fontSize: '22px', color: '#FFF4E6', align: 'center', wordWrap: { width: 580 }
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(31));
+
+        const responder = (i) => {
+            if (respondida) return;
+            respondida = true;
+            const acierto = i === q.correcta;
+            if (acierto) this.sumarPuntos(200);
+            objetos.forEach(o => { if (o.disableInteractive) o.disableInteractive(); });
+            const msg = acierto
+                ? '¡Correcto! +200 puntos'
+                : `Casi. La respuesta era: ${q.opciones[q.correcta]}`;
+            objetos.push(this.add.text(400, 452, msg, {
+                fontFamily: 'Arial', fontSize: '20px', color: acierto ? '#4CAF50' : '#FFCA28',
+                fontStyle: 'bold', stroke: '#000000', strokeThickness: 3
+            }).setOrigin(0.5).setScrollFactor(0).setDepth(31));
+            this.time.delayedCall(2500, () => {
+                objetos.forEach(o => o.destroy());
+                teclas.forEach(([ev, fn]) => this.input.keyboard.off(ev, fn));
+                alTerminar();
+            });
+        };
+
+        q.opciones.forEach((texto, i) => {
+            const boton = this.add.text(400, 292 + i * 52, `${i + 1}. ${texto}`, {
+                fontFamily: 'Arial', fontSize: '22px', color: '#ffffff',
+                backgroundColor: '#24495c', padding: { x: 16, y: 8 }
+            }).setOrigin(0.5).setScrollFactor(0).setDepth(31).setInteractive({ useHandCursor: true });
+            boton.on('pointerdown', () => responder(i));
+            objetos.push(boton);
+        });
+
+        ['ONE', 'TWO', 'THREE'].forEach((tecla, i) => {
+            const ev = `keydown-${tecla}`;
+            const fn = () => responder(i);
+            this.input.keyboard.on(ev, fn);
+            teclas.push([ev, fn]);
+        });
     }
 
     mostrarTexto(titulo, subtitulo) {
