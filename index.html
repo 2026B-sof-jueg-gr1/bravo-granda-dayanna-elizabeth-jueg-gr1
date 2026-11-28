@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Travesía de la Pelotita</title>
+  <meta name="description" content="Una pelotita de goma sin nombre ha perdido el camino de vuelta a casa. Rueda por ocho paisajes del mundo.">
+  <style>
+    :root {
+      --rojo: #FF3B3B;
+      --dorado: #FFCA28;
+      --atardecer: #FF9E5E;
+      --verde: #4CAF50;
+      --azul: #1E88E5;
+      --azul-profundo: #1B3A4B;
+      --crema: #FFF4E6;
+      --texto: #1B3A4B;
+      --fondo: #FFF4E6;
+      --tarjeta: #ffffff;
+      --borde: #f0dcc0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --texto: #FFF4E6;
+        --fondo: #1B3A4B;
+        --tarjeta: #24495c;
+        --borde: #2f5a70;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --texto: #FFF4E6;
+      --fondo: #1B3A4B;
+      --tarjeta: #24495c;
+      --borde: #2f5a70;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    header.hero {
+      background: linear-gradient(180deg, var(--atardecer) 0%, var(--rojo) 100%);
+      color: var(--crema);
+      text-align: center;
+      padding: 56px 16px 64px;
+    }
+
+    header.hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: var(--dorado);
+      text-shadow: 0 3px 0 var(--azul-profundo);
+    }
+
+    .logline {
+      max-width: 720px;
+      margin: 0 auto 32px;
+      font-size: 1.1rem;
+      color: var(--crema);
+    }
+
+    .btn-jugar {
+      display: inline-block;
+      background: var(--dorado);
+      color: var(--azul-profundo);
+      font-size: 1.6rem;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 18px 48px;
+      border-radius: 14px;
+      border: 4px solid var(--azul-profundo);
+      box-shadow: 0 6px 0 var(--azul-profundo);
+    }
+
+    .btn-jugar:hover, .btn-jugar:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+      background: #ffd95a;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    section {
+      margin: 40px 0;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      color: var(--azul);
+      border-bottom: 3px solid var(--dorado);
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+      color: var(--verde);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .tarjeta {
+      background: var(--tarjeta);
+      border: 2px solid var(--borde);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    ul.lista {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    ul.lista li { margin-bottom: 6px; }
+
+    .controles {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--tarjeta);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .controles td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--borde);
+      vertical-align: top;
+    }
+
+    .controles td:first-child {
+      font-weight: bold;
+      color: var(--rojo);
+      white-space: nowrap;
+      width: 40%;
+    }
+
+    kbd {
+      display: inline-block;
+      background: var(--crema);
+      color: var(--azul-profundo);
+      border: 2px solid var(--azul-profundo);
+      border-bottom-width: 4px;
+      border-radius: 6px;
+      padding: 0 8px;
+      font-family: inherit;
+      font-weight: bold;
+    }
+
+    .aviso {
+      background: var(--tarjeta);
+      border-left: 6px solid var(--atardecer);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+
+    .clasificacion {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .e-badge {
+      background: var(--verde);
+      color: #ffffff;
+      font-size: 2rem;
+      font-weight: bold;
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    blockquote {
+      margin: 8px 0 12px;
+      padding: 8px 14px;
+      border-left: 4px solid var(--dorado);
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 40px;
+      font-size: 0.95rem;
+      color: var(--texto);
+      border-top: 2px solid var(--borde);
+    }
+
+    @media (max-width: 480px) {
+      .btn-jugar { font-size: 1.3rem; padding: 14px 32px; }
+      .controles td:first-child { width: auto; white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>La Travesía de la Pelotita</h1>
+    <p class="logline">Una pelotita de goma sin nombre ha perdido el camino de vuelta a casa. Para reencontrarse con sus amigos debe rodar por ocho paisajes del mundo, desde las cuestas de Quito hasta la nieve de la Navidad, antes de que la última luz del día se apague.</p>
+    <a class="btn-jugar" href="mi-primer-juego/">¡JUGAR!</a>
+  </header>
+
+  <main>
+
+    <section id="caracteristicas">
+      <h2>Características</h2>
+      <div class="grid">
+        <div class="tarjeta">
+          <h3>8 paisajes</h3>
+          <ul class="lista">
+            <li>Quito</li>
+            <li>Andes</li>
+            <li>Guayaquil</li>
+            <li>Manglar</li>
+            <li>Río de Janeiro</li>
+            <li>Guatapé</li>
+            <li>Nueva York</li>
+            <li>Navidad</li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <h3>2 pelotas</h3>
+          <ul class="lista">
+            <li>Clásica: ligera y rápida</li>
+            <li>Esfera de Roca: pesada y con inercia</li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <h3>Obstáculos</h3>
+          <ul class="lista">
+            <li>Autos</li>
+            <li>Viento</li>
+            <li>Hielo</li>
+            <li>Agua</li>
+            <li>Plataformas móviles</li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <h3>Monedas</h3>
+          <p>Cada paisaje tiene un objetivo de monedas. Sin el mínimo requerido no se puede pasar al siguiente.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>5 atuendos</h3>
+          <ul class="lista">
+            <li>Chullo andino</li>
+            <li>Bufanda</li>
+            <li>Ruana</li>
+            <li>Sombrero de paja toquilla</li>
+            <li>Impermeable</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="controles">
+      <h2>Controles</h2>
+      <table class="controles">
+        <tr><td>Mover</td><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd> flechas</td></tr>
+        <tr><td>Saltar</td><td><kbd>Espacio</kbd> o <kbd>&uarr;</kbd></td></tr>
+        <tr><td>Correr</td><td><kbd>Shift</kbd></td></tr>
+        <tr><td>Cambiar de pelota</td><td><kbd>C</kbd></td></tr>
+        <tr><td>Menú</td><td><kbd>Esc</kbd></td></tr>
+      </table>
+    </section>
+
+    <section id="clasificacion">
+      <h2>Clasificación y aviso legal</h2>
+      <div class="aviso">
+        <div class="clasificacion">
+          <div class="e-badge" aria-label="Clasificación E">E</div>
+          <strong>Clasificación creativa E</strong>
+        </div>
+        <blockquote>"Apto para cualquier humano con pulso. Contiene saltos peligrosos para una pelotita sin brazos y autos que la empujan sin pedir permiso."</blockquote>
+        <ul class="lista">
+          <li>Esta clasificación es creativa y no reemplaza una calificación oficial de ESRB o PEGI.</li>
+          <li>El arte está dibujado con código. No se usan imágenes de terceros.</li>
+          <li>La versión actual no incluye música ni efectos de sonido.</li>
+          <li>El juego no recopila datos personales ni usa cookies.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="muro-de-honor">
+      <h2>Muro de honor</h2>
+      <div class="tarjeta">
+        <ul class="lista">
+          <li><strong>Diseño, programación y arte:</strong> Dayanna Elizabeth Bravo Granda</li>
+          <li><strong>Motor:</strong> Phaser 3, licencia MIT</li>
+          <li><strong>Herramientas:</strong> Visual Studio Code, GitHub Pages y Butler de itch.io</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    La Travesía de la Pelotita &middot; Trabajo individual &middot; ISWD823 &middot; 2026
+  </footer>
+
+</body>
+</html>
