@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>La Travesía de la Pelotita</title>
-  <meta name="description" content="Una pelotita de goma sin nombre ha perdido el camino de vuelta a casa. Rueda por ocho paisajes del mundo.">
+  <meta name="description" content="Una pelotita de goma sin nombre ha perdido el camino de vuelta a casa. Rueda por ocho paisajes del mundo, aprende un dato en cada uno y responde una pregunta para avanzar.">
   <style>
     :root {
       --rojo: #FF3B3B;
@@ -46,6 +46,8 @@
       line-height: 1.6;
     }
 
+    a { color: var(--azul); }
+
     header.hero {
       background: linear-gradient(180deg, var(--atardecer) 0%, var(--rojo) 100%);
       color: var(--crema);
@@ -67,6 +69,14 @@
       color: var(--crema);
     }
 
+    .botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+    }
+
     .btn-jugar {
       display: inline-block;
       background: var(--dorado);
@@ -84,6 +94,14 @@
       transform: translateY(-2px);
       outline: none;
       background: #ffd95a;
+    }
+
+    .btn-secundario {
+      display: inline-block;
+      color: var(--crema);
+      font-weight: bold;
+      text-decoration: underline;
+      padding: 10px 6px;
     }
 
     main {
@@ -110,6 +128,8 @@
       color: var(--verde);
     }
 
+    p { margin: 0 0 12px; }
+
     .grid {
       display: grid;
       gap: 16px;
@@ -123,12 +143,53 @@
       padding: 16px;
     }
 
+    .paisaje .numero {
+      display: inline-block;
+      background: var(--azul-profundo);
+      color: var(--dorado);
+      font-weight: bold;
+      border-radius: 8px;
+      padding: 0 8px;
+      margin-bottom: 6px;
+    }
+
+    .paisaje .dato {
+      font-size: 0.95rem;
+      margin: 8px 0;
+      padding-left: 10px;
+      border-left: 4px solid var(--dorado);
+    }
+
+    .paisaje details {
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    .paisaje summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--rojo);
+    }
+
+    .paisaje .respuesta {
+      margin: 6px 0 0;
+      color: var(--verde);
+      font-weight: bold;
+    }
+
     ul.lista {
       margin: 0;
       padding-left: 20px;
     }
 
     ul.lista li { margin-bottom: 6px; }
+
+    ol.pasos {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    ol.pasos li { margin-bottom: 8px; }
 
     .controles {
       width: 100%;
@@ -197,6 +258,13 @@
       font-style: italic;
     }
 
+    .destacado {
+      background: var(--tarjeta);
+      border: 2px solid var(--dorado);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
     footer {
       text-align: center;
       padding: 24px 16px 40px;
@@ -216,47 +284,124 @@
   <header class="hero">
     <h1>La Travesía de la Pelotita</h1>
     <p class="logline">Una pelotita de goma sin nombre ha perdido el camino de vuelta a casa. Para reencontrarse con sus amigos debe rodar por ocho paisajes del mundo, desde las cuestas de Quito hasta la nieve de la Navidad, antes de que la última luz del día se apague.</p>
-    <a class="btn-jugar" href="mi-primer-juego/">¡JUGAR!</a>
+    <div class="botones">
+      <a class="btn-jugar" href="mi-primer-juego/">¡JUGAR!</a>
+      <a class="btn-secundario" href="https://dayita593.itch.io/a-travesia-de-la-pelotita-daya-bravo">También en itch.io</a>
+    </div>
   </header>
 
   <main>
 
-    <section id="caracteristicas">
-      <h2>Características</h2>
+    <section id="historia">
+      <h2>La historia</h2>
+      <p>Hace mucho tiempo, un grupo de esferas vivía en armonía en la <strong>Casa del Reencuentro</strong>, en lo alto de una colina. Cada tarde se reunían a contar historias. Una tormenta las dispersó por el mundo, y cada una cayó en un paisaje distinto.</p>
+      <p>La pelotita despierta en el Centro Histórico de Quito. Sabe apenas dos cosas: que sus amigos la esperan y que el camino de regreso está marcado por las señales que cada lugar conserva. Cada paisaje que completa le entrega una pista.</p>
+      <p>La historia completa está en la <a href="https://github.com/2026B-sof-jueg-gr1/bravo-granda-dayanna-elizabeth-jueg-gr1/blob/main/docs/narrativa.md">narrativa oficial</a>.</p>
+    </section>
+
+    <section id="como-se-juega">
+      <h2>Cómo se juega</h2>
       <div class="grid">
         <div class="tarjeta">
-          <h3>8 paisajes</h3>
-          <ul class="lista">
-            <li>Quito</li>
-            <li>Andes</li>
-            <li>Guayaquil</li>
-            <li>Manglar</li>
-            <li>Río de Janeiro</li>
-            <li>Guatapé</li>
-            <li>Nueva York</li>
-            <li>Navidad</li>
-          </ul>
+          <h3>1. Recoge monedas</h3>
+          <p>Cada paisaje tiene 35 monedas como objetivo. Para pasar al siguiente basta recoger la mitad: <strong>18 monedas</strong>.</p>
         </div>
+        <div class="tarjeta">
+          <h3>2. Aprende el dato</h3>
+          <p>Al entrar a cada paisaje aparece una tarjeta con un dato real sobre el lugar.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>3. Responde la pregunta</h3>
+          <p>Al llegar a la bandera, una pregunta con tres opciones te espera. Si aciertas, ganas <strong>+200 puntos</strong>. Si fallas, no hay penalización.</p>
+        </div>
+      </div>
+      <div class="destacado" style="margin-top:16px">
+        <p><strong>Puntuación:</strong> 100 puntos por cada moneda, 500 por completar un paisaje y 200 por cada pregunta acertada.</p>
+        <p style="margin:0"><strong>Desbloqueo:</strong> los paisajes se completan en orden. El siguiente se desbloquea al terminar el anterior.</p>
+      </div>
+    </section>
+
+    <section id="paisajes">
+      <h2>Los ocho paisajes</h2>
+      <p>Cada paisaje es un lugar real y tiene su propio dato y su propia pregunta. Abre "Ver respuesta" para comprobar lo que sabes.</p>
+      <div class="grid">
+
+        <article class="tarjeta paisaje">
+          <span class="numero">1</span>
+          <h3>Quito Colonial</h3>
+          <p>Cuestas empinadas y adoquines bajo un atardecer cálido. Cuidado con el auto que cruza la calle.</p>
+          <p class="dato">El Centro Histórico de Quito fue declarado Patrimonio Cultural de la Humanidad por la UNESCO en 1978.</p>
+          <details><summary>Pregunta: ¿En qué año?</summary><p class="respuesta">Respuesta: 1978</p></details>
+        </article>
+
+        <article class="tarjeta paisaje">
+          <span class="numero">2</span>
+          <h3>Andes Verdes</h3>
+          <p>Páramo con neblina y ráfagas de viento. La superficie resbala y el aire empuja la pelota.</p>
+          <p class="dato">El páramo es un ecosistema de alta montaña que capta agua de la neblina.</p>
+          <details><summary>Pregunta: ¿Qué capta el páramo para tener agua?</summary><p class="respuesta">Respuesta: la neblina</p></details>
+        </article>
+
+        <article class="tarjeta paisaje">
+          <span class="numero">3</span>
+          <h3>Guayaquil Tropical</h3>
+          <p>Sol y calor junto al río. Plataformas doradas que se mueven y avenidas con tráfico.</p>
+          <p class="dato">Guayaquil es el puerto más grande de Ecuador y está junto al río Guayas.</p>
+          <details><summary>Pregunta: ¿Junto a qué río está?</summary><p class="respuesta">Respuesta: Guayas</p></details>
+        </article>
+
+        <article class="tarjeta paisaje">
+          <span class="numero">4</span>
+          <h3>Costa de Manglar</h3>
+          <p>Raíces, esteros y agua tibia. En los charcos la pelota avanza más lenta.</p>
+          <p class="dato">Los manglares son bosques que crecen en agua salobre y dan refugio a peces y aves.</p>
+          <details><summary>Pregunta: ¿Dónde crecen los manglares?</summary><p class="respuesta">Respuesta: en agua salobre de la costa</p></details>
+        </article>
+
+        <article class="tarjeta paisaje">
+          <span class="numero">5</span>
+          <h3>Río de Janeiro (Brasil)</h3>
+          <p>Escalones hacia el Corcovado, con el Cristo Redentor vigilando la ciudad.</p>
+          <p class="dato">El Cristo Redentor fue nombrado una de las Siete Maravillas del mundo moderno en 2007.</p>
+          <details><summary>Pregunta: ¿En qué cerro está el Cristo Redentor?</summary><p class="respuesta">Respuesta: Corcovado</p></details>
+        </article>
+
+        <article class="tarjeta paisaje">
+          <span class="numero">6</span>
+          <h3>Guatapé (Colombia)</h3>
+          <p>Escalones del Peñol y el embalse de aguas azules. El agua frena a la pelota.</p>
+          <p class="dato">El Peñol es una gran roca cerca de Guatapé, con una escalera de cientos de escalones.</p>
+          <details><summary>Pregunta: ¿Qué hay para subir en el Peñol?</summary><p class="respuesta">Respuesta: una escalera</p></details>
+        </article>
+
+        <article class="tarjeta paisaje">
+          <span class="numero">7</span>
+          <h3>Nueva York (Estados Unidos)</h3>
+          <p>Muelles y ferris del puerto, con la Estatua de la Libertad iluminando el camino.</p>
+          <p class="dato">La Estatua de la Libertad fue un regalo de Francia y se inauguró en 1886.</p>
+          <details><summary>Pregunta: ¿De qué país fue regalo?</summary><p class="respuesta">Respuesta: Francia</p></details>
+        </article>
+
+        <article class="tarjeta paisaje">
+          <span class="numero">8</span>
+          <h3>Navidad Nevada</h3>
+          <p>Pinos nevados y suelo de hielo. Al final, la Casa del Reencuentro espera a los amigos.</p>
+          <p class="dato">La tradición del árbol de Navidad decorado se extendió desde Alemania.</p>
+          <details><summary>Pregunta: ¿De qué país se extendió?</summary><p class="respuesta">Respuesta: Alemania</p></details>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="personajes">
+      <h2>Personajes y atuendos</h2>
+      <div class="grid">
         <div class="tarjeta">
           <h3>2 pelotas</h3>
           <ul class="lista">
-            <li>Clásica: ligera y rápida</li>
-            <li>Esfera de Roca: pesada y con inercia</li>
+            <li><strong>Pelota Clásica:</strong> ligera, rebota alto y responde al instante. Se desvía en las cuestas.</li>
+            <li><strong>Esfera de Roca:</strong> pesada y con inercia. Rompe bloques frágiles cuando corre a toda velocidad.</li>
           </ul>
-        </div>
-        <div class="tarjeta">
-          <h3>Obstáculos</h3>
-          <ul class="lista">
-            <li>Autos</li>
-            <li>Viento</li>
-            <li>Hielo</li>
-            <li>Agua</li>
-            <li>Plataformas móviles</li>
-          </ul>
-        </div>
-        <div class="tarjeta">
-          <h3>Monedas</h3>
-          <p>Cada paisaje tiene un objetivo de monedas. Sin el mínimo requerido no se puede pasar al siguiente.</p>
         </div>
         <div class="tarjeta">
           <h3>5 atuendos</h3>
@@ -266,6 +411,17 @@
             <li>Ruana</li>
             <li>Sombrero de paja toquilla</li>
             <li>Impermeable</li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <h3>Obstáculos</h3>
+          <ul class="lista">
+            <li>Autos que cruzan la calle</li>
+            <li>Viento</li>
+            <li>Hielo y suelo resbaladizo</li>
+            <li>Agua que frena</li>
+            <li>Plataformas móviles y redondeles</li>
+            <li>Bloques frágiles</li>
           </ul>
         </div>
       </div>
@@ -278,8 +434,46 @@
         <tr><td>Saltar</td><td><kbd>Espacio</kbd> o <kbd>&uarr;</kbd></td></tr>
         <tr><td>Correr</td><td><kbd>Shift</kbd></td></tr>
         <tr><td>Cambiar de pelota</td><td><kbd>C</kbd></td></tr>
+        <tr><td>Responder la pregunta</td><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> o clic en la opción</td></tr>
         <tr><td>Menú</td><td><kbd>Esc</kbd></td></tr>
       </table>
+    </section>
+
+    <section id="aprendizaje">
+      <h2>Aprender jugando</h2>
+      <p>La mecánica de cada paisaje refleja un rasgo del lugar real. En los Andes Verdes el viento y la superficie resbaladiza recuerdan la altura y el clima del páramo. En la Costa de Manglar, los charcos frenan la pelota como el agua salobre frena el avance en los esteros.</p>
+      <p>En Guatapé, las plataformas de roca obligan a subir paso a paso, igual que los escalones del Peñol. El jugador experimenta la regla antes de leer el dato, y la pregunta del final refuerza lo vivido.</p>
+    </section>
+
+    <section id="resonancia">
+      <h2>Por qué la mecánica enseña</h2>
+      <p>Narrativa y software comparten una idea: un sistema sólido se construye con piezas independientes que se componen entre sí.</p>
+      <ul class="lista">
+        <li><strong>Paisajes como módulos:</strong> cada paisaje tiene su diseño, sus reglas y su contenido. Agregar uno no obliga a reescribir el resto.</li>
+        <li><strong>Pesos como parámetros:</strong> las dos pelotas comparten la misma lógica de física, con valores distintos de peso, aceleración y salto.</li>
+        <li><strong>Atuendos como capas:</strong> cambian la apariencia sin alterar la mecánica.</li>
+        <li><strong>Progresión como estado:</strong> el desbloqueo y la puntuación son estado compartido del juego.</li>
+      </ul>
+    </section>
+
+    <section id="publicacion">
+      <h2>Publicación automática (CI/CD)</h2>
+      <p>Este sitio y el juego se publican solos. Cada cambio que llega a la rama <code>main</code> pasa por este proceso:</p>
+      <ol class="pasos">
+        <li>Subo los cambios a GitHub con <code>git push</code>.</li>
+        <li>GitHub Actions corre el workflow <a href="https://github.com/2026B-sof-jueg-gr1/bravo-granda-dayanna-elizabeth-jueg-gr1/blob/main/.github/workflows/deploy-itchio.yml">deploy-itchio.yml</a>.</li>
+        <li>El workflow instala Butler, la herramienta de línea de comandos de itch.io.</li>
+        <li>Butler sube la carpeta <code>mi-primer-juego/</code> a itch.io usando una API key guardada como secret en GitHub.</li>
+        <li>GitHub Pages publica la landing y el juego en su dirección web.</li>
+      </ol>
+    </section>
+
+    <section id="plataforma">
+      <h2>Dónde vive el juego</h2>
+      <div class="destacado">
+        <p><strong>itch.io</strong> es el portal indie más usado para juegos HTML5: el jugador abre el juego en el navegador, sin instalar nada, y la comunidad puede comentar y descargarlo.</p>
+        <p style="margin:0"><a href="https://dayita593.itch.io/a-travesia-de-la-pelotita-daya-bravo">Jugar en itch.io</a> · <a href="https://github.com/2026B-sof-jueg-gr1/bravo-granda-dayanna-elizabeth-jueg-gr1">Código en GitHub</a></p>
+      </div>
     </section>
 
     <section id="clasificacion">
@@ -305,7 +499,8 @@
         <ul class="lista">
           <li><strong>Diseño, programación y arte:</strong> Dayanna Elizabeth Bravo Granda</li>
           <li><strong>Motor:</strong> Phaser 3, licencia MIT</li>
-          <li><strong>Herramientas:</strong> Visual Studio Code, GitHub Pages y Butler de itch.io</li>
+          <li><strong>Herramientas:</strong> Visual Studio Code, GitHub Pages, GitHub Actions y Butler de itch.io</li>
+          <li><strong>Assets de terceros:</strong> ninguno. Si se agrega alguno con licencia Creative Commons o CC0, se acreditará aquí.</li>
         </ul>
       </div>
     </section>
